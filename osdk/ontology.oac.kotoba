@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2320
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.vocationaleducationworkshop.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2320")
+  (:iri-base "https://itonami.cloud/ns/vocational-education-workshop#")
+
+  (class :vocational-education-workshop/VocationalTeacher
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-workshop/DomainGovernedArtifact])
+    (:primary-key :vocational-education-workshop/entityId)
+    (:required [:vocational-education-workshop/entityId :vocational-education-workshop/teacherName :vocational-education-workshop/iscoCode :vocational-education-workshop/licenseNumber :vocational-education-workshop/practiceEstablishedAt :vocational-education-workshop/activeStatus])
+    (:invariant "A VocationalTeacherSForm must always be linked to at least one active GovernorPolicy; no action may bypass governor gating for safety-critic")
+    (:meaning "governor"))
+
+  (class :vocational-education-workshop/WorkshopEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-workshop/DomainGovernedArtifact])
+    (:primary-key :vocational-education-workshop/entityId)
+    (:required [:vocational-education-workshop/entityId :vocational-education-workshop/equipmentName :vocational-education-workshop/equipmentCategory :vocational-education-workshop/safetyLevel :vocational-education-workshop/lastInspectedAt :vocational-education-workshop/operationalStatus])
+    (:invariant "A WorkshopEquipmentSForm with safetyLevel of 'high' or 'safety-critical' must have a linked SafetyChecklist with governorApprovalRequired se")
+    (:meaning "actor"))
+
+  (class :vocational-education-workshop/EnrollmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-workshop/DomainGovernedArtifact])
+    (:primary-key :vocational-education-workshop/entityId)
+    (:required [:vocational-education-workshop/entityId :vocational-education-workshop/studentName :vocational-education-workshop/enrollmentDate :vocational-education-workshop/courseTrack :vocational-education-workshop/completionPercentage :vocational-education-workshop/activeStatus])
+    (:invariant "An EnrollmentRecordSForm must be linked to exactly one VocationalTeacherSForm; orphaned enrollments without a managing teacher are invalid.")
+    (:meaning "store"))
+
+  (class :vocational-education-workshop/SafetyChecklist
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-workshop/DomainGovernedArtifact])
+    (:primary-key :vocational-education-workshop/entityId)
+    (:required [:vocational-education-workshop/entityId :vocational-education-workshop/checklistTitle :vocational-education-workshop/requiredEquipmentCount :vocational-education-workshop/governorApprovalRequired :vocational-education-workshop/lastCompletedAt :vocational-education-workshop/passStatus])
+    (:invariant "A SafetyChecklistSForm with governorApprovalRequired true must have at least one linked GovernorPolicySForm with enforcementActive true.")
+    (:meaning "governor-gate"))
+
+  (class :vocational-education-workshop/AssessmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-workshop/DomainGovernedArtifact])
+    (:primary-key :vocational-education-workshop/entityId)
+    (:required [:vocational-education-workshop/entityId :vocational-education-workshop/assessmentDate :vocational-education-workshop/skillArea :vocational-education-workshop/scoreValue :vocational-education-workshop/robotAssisted :vocational-education-workshop/governorReviewed])
+    (:invariant "An AssessmentRecordSForm with robotAssisted true must have governorReviewed set to true to maintain the audit trail for automated assessment")
+    (:meaning "audit-ledger"))
+
+  (class :vocational-education-workshop/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:vocational-education-workshop/DomainGovernedArtifact])
+    (:primary-key :vocational-education-workshop/entityId)
+    (:required [:vocational-education-workshop/entityId :vocational-education-workshop/policyName :vocational-education-workshop/riskThreshold :vocational-education-workshop/autoApproveEnabled :vocational-education-workshop/lastUpdatedAt :vocational-education-workshop/enforcementActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy record defining the vocational education governor's gating rules for actor-proposed actions, especially high-risk or safety-critical operations."))
+
+  (relation :vocational-education-workshop/teacherOwnsEquipment
+    (:from :vocational-education-workshop/VocationalTeacher)
+    (:to :vocational-education-workshop/WorkshopEquipment)
+    (:foreign-key :vocational-education-workshop/entityId))
+
+  (relation :vocational-education-workshop/teacherManagesEnrollment
+    (:from :vocational-education-workshop/VocationalTeacher)
+    (:to :vocational-education-workshop/EnrollmentRecord)
+    (:foreign-key :vocational-education-workshop/entityId))
+
+  (relation :vocational-education-workshop/enrollmentHasAssessment
+    (:from :vocational-education-workshop/EnrollmentRecord)
+    (:to :vocational-education-workshop/AssessmentRecord)
+    (:foreign-key :vocational-education-workshop/entityId))
+
+  (relation :vocational-education-workshop/equipmentCoveredByChecklist
+    (:from :vocational-education-workshop/WorkshopEquipment)
+    (:to :vocational-education-workshop/SafetyChecklist)
+    (:foreign-key :vocational-education-workshop/entityId))
+
+  (relation :vocational-education-workshop/governorPolicyGatesChecklist
+    (:from :vocational-education-workshop/GovernorPolicy)
+    (:to :vocational-education-workshop/SafetyChecklist)
+    (:foreign-key :vocational-education-workshop/entityId))
+
+  (action :vocational-education-workshop/register-student-enrollment
+    (:target :vocational-education-workshop/EnrollmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new enrollment record for a student in the vocational education practice, linking them to the managing teacher."))
+
+  (action :vocational-education-workshop/conduct-equipment-safety-walkthrough
+    (:target :vocational-education-workshop/SafetyChecklist)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a safety checklist walkthrough performed by the workshop-support robot, requiring governor approval if the equipment safety level is high or safety-critical."))
+
+  (action :vocational-education-workshop/submit-student-assessment
+    (:target :vocational-education-workshop/AssessmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a vocational skills assessment for an enrolled student, optionally noting robot assistance and governor review status."))
+
+  (action :vocational-education-workshop/update-governor-policy-threshold
+    (:target :vocational-education-workshop/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies the risk threshold or enforcement settings of a governor policy to control which actor-proposed actions require governor gating."))
+
+  (action :vocational-education-workshop/flag-equipment-for-inspection
+    (:target :vocational-education-workshop/WorkshopEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a piece of workshop equipment as requiring a safety inspection, updating its operational status and inspection timestamp."))
+
+)

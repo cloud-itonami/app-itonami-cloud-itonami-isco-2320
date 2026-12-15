@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-232-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2320",
+  "ontologySha256": "26b966328049f103f417dc38ba07dec929c66ab7e75513f507255ea3622f86df",
+  "ontologyMetadataSha256": "82021757904c1771ddd8f8973e7dbdc3a15e0eaabb7988904b637bd97162386c",
+  "sdkTreeSha256": "ae72fbe8b59893acd854d7c57a335de911b64075de9961949b8ca511805c47d0",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e0edef77e5415a5c6a2174e48406a0724f0e163d39c4a5e3291e0049cbe7aaa4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1995c29bb37e83d551e7ffc4b261fb31047ce1c0359ffce8e2134538b3e0a0ab"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "869cbfc01ee10ab265e48022a1be3aa2740fe4b233397cee2c53fc911104045d"
+    },
+    {
+      "path": "sdk/ontology/actions/conductEquipmentSafetyWalkthrough.ts",
+      "sha256": "1353fbc3ae4c8792adffd3fb33f5fed03cb0681cbf4c263d202746139718f2f7"
+    },
+    {
+      "path": "sdk/ontology/actions/flagEquipmentForInspection.ts",
+      "sha256": "cf0c5e59036c612534cc3cbdee33fade050cd3505dffd4a0133abdbe3bb0aa64"
+    },
+    {
+      "path": "sdk/ontology/actions/registerStudentEnrollment.ts",
+      "sha256": "c707283b635bd3cb65d9024ad0af5fe290b47fb4c764e466e8b9c29fe3390f54"
+    },
+    {
+      "path": "sdk/ontology/actions/submitStudentAssessment.ts",
+      "sha256": "57e88cbfbf4dc64f77540c0cce919891d246c1917f02fd4707a0bde0eada7615"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicyThreshold.ts",
+      "sha256": "b0db140390d9fa25c96e962c1b3ec1c67e8c172a0286427fde963a71caf68ff9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "11a38b1883cdb803e1d2810e397e8a49bed73fd26e130af6e84fa1eff416e6a5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6152901db64a28bba16c633958bf5bbd22e7018d67a790a98becdbd02f0aaffc"
+    },
+    {
+      "path": "sdk/ontology/objects/AssessmentRecord.ts",
+      "sha256": "d3b23e459cfd02e0be1883515d2815a06e58b7ee63b974e541c45a2aba6d5724"
+    },
+    {
+      "path": "sdk/ontology/objects/EnrollmentRecord.ts",
+      "sha256": "a84385354352dc11eddb779ef9f260781a8ac99f8bc86a01a3740dff616918bb"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "ef564995eff11d17c1c968be998c1b2fc7deb27a0924da2b0a340030df7d6782"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyChecklist.ts",
+      "sha256": "e9a7d929e7de638188b534b52a59e3435a0a978f57b9ff5aed66b6562f38b767"
+    },
+    {
+      "path": "sdk/ontology/objects/VocationalTeacher.ts",
+      "sha256": "38dc0bcd5e99d9a0814f848bcec36c57f88a9b0bbfea93ab2a9dfbd8b1a776ca"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkshopEquipment.ts",
+      "sha256": "1824f0b92bd796c6faa517f0be1cc4a15c27de416d850d070ae5f21900114fe6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
