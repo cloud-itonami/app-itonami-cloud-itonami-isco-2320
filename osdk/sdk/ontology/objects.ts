@@ -1,6 +1,6 @@
-export { AssessmentRecord } from './objects/AssessmentRecord.js';
-export { EnrollmentRecord } from './objects/EnrollmentRecord.js';
-export { GovernorPolicy } from './objects/GovernorPolicy.js';
-export { SafetyChecklist } from './objects/SafetyChecklist.js';
-export { VocationalTeacher } from './objects/VocationalTeacher.js';
-export { WorkshopEquipment } from './objects/WorkshopEquipment.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2320ConceptNode } from './objects/Isco2320ConceptNode.js';
+export { Isco2320CrosswalkEdge } from './objects/Isco2320CrosswalkEdge.js';
+export { Isco2320Receipt } from './objects/Isco2320Receipt.js';
+export { Isco2320SchemeEntry } from './objects/Isco2320SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

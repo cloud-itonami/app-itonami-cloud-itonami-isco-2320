@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkshopEquipment } from './WorkshopEquipment.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Isco2320ConceptNode } from './Isco2320ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyChecklist {
+export namespace Isco2320CrosswalkEdge {
   export type PropertyKeys =
-    | 'checklistTitle'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApprovalRequired'
-    | 'lastCompletedAt'
-    | 'passStatus'
-    | 'requiredEquipmentCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveringEquipment: $SingleLinkAccessor<WorkshopEquipment>;
-    readonly governingPolicy: $SingleLinkAccessor<GovernorPolicy>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2320ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChecklistTitle'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checklistTitle: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace SafetyChecklist {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace SafetyChecklist {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApprovalRequired'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApprovalRequired: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCompletedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCompletedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly passStatus: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredEquipmentCount'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requiredEquipmentCount: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace SafetyChecklist {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyChecklist, SafetyChecklist.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2320CrosswalkEdge, Isco2320CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyChecklist.Props = keyof SafetyChecklist.Props,
-  > = $Osdk.Instance<SafetyChecklist, OPTIONS, K>;
+    K extends keyof Isco2320CrosswalkEdge.Props = keyof Isco2320CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2320CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyChecklist.Props = keyof SafetyChecklist.Props,
+    K extends keyof Isco2320CrosswalkEdge.Props = keyof Isco2320CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyChecklist extends $ObjectTypeDefinition {
+export interface Isco2320CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyChecklist';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2320CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyChecklist.ObjectSet;
-    props: SafetyChecklist.Props;
-    linksType: SafetyChecklist.Links;
-    strictProps: SafetyChecklist.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SafetyChecklist';
-    description: 'A safety checklist record for workshop equipment setup and walkthrough procedures, gated by the vocational education governor.';
-    displayName: 'Safety Checklist';
+    objectSet: Isco2320CrosswalkEdge.ObjectSet;
+    props: Isco2320CrosswalkEdge.Props;
+    linksType: Isco2320CrosswalkEdge.Links;
+    strictProps: Isco2320CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2320CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2320 concepts to external registries.';
+    displayName: 'ISCO-2320 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface SafetyChecklist extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringEquipment: $ObjectMetadata.Link<WorkshopEquipment, false>;
-      governingPolicy: $ObjectMetadata.Link<GovernorPolicy, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2320ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChecklistTitle'
+       *   display name: 'CanonicalTargetId'
        */
-      checklistTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface SafetyChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface SafetyChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApprovalRequired'
+       *   display name: 'MappingRelation'
        */
-      governorApprovalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCompletedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      passStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredEquipmentCount'
+       *   display name: 'TargetConceptCode'
        */
-      requiredEquipmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface SafetyChecklist extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyChecklist';
+    rid: 'ri.Isco2320CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyChecklist = {
+export const Isco2320CrosswalkEdge = {
   type: 'object',
-  apiName: 'SafetyChecklist',
+  apiName: 'Isco2320CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyChecklist',
+    rid: 'ri.Isco2320CrosswalkEdge',
   },
-} satisfies SafetyChecklist & { internalDoNotUseMetadata: { rid: string } } as SafetyChecklist;
+} satisfies Isco2320CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2320CrosswalkEdge;
